@@ -614,14 +614,14 @@ body.tf-slideshow .sidebar,body.tf-slideshow .save-layout-settings{display:none!
 body.tf-slideshow .shell{width:100%;max-width:none;height:100dvh;min-height:0;padding:0!important;margin:0;display:grid;place-items:center;overflow:hidden}
 body.tf-slideshow #deck{width:min(100vw,calc(100dvh * 16 / 9))!important;max-width:none;margin:0;box-shadow:none}
 body.tf-slideshow #deck>.slide{aspect-ratio:16/9!important;min-height:0}
-body.tf-slideshow .toolbar{position:fixed;z-index:1200;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 20px);min-height:0;margin:0;padding:5px 8px;background:#272727ed;color:#fff;border-radius:7px;gap:6px;box-shadow:0 3px 18px #0004;opacity:0;transition:opacity .18s;pointer-events:none;flex-wrap:wrap;justify-content:center}
-body.tf-slideshow.tf-show-controls .toolbar,body.tf-slideshow .toolbar:focus-within,body.tf-slideshow .toolbar:hover{opacity:1;pointer-events:auto}
+body.tf-slideshow .toolbar{position:fixed;z-index:1200;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,calc(100% + 24px));width:max-content;max-width:calc(100vw - 20px);min-height:0;margin:0;padding:5px 8px;background:#272727ed;color:#fff;border-radius:7px;gap:6px;box-shadow:0 3px 18px #0004;opacity:0;transition:transform .24s cubic-bezier(.2,.75,.25,1),opacity .18s;pointer-events:none;flex-wrap:wrap;justify-content:center}
+body.tf-slideshow.tf-show-controls .toolbar,body.tf-slideshow .toolbar:has(:focus-visible){transform:translate(-50%,0);opacity:1;pointer-events:auto}
 body.tf-slideshow .toolbar button{min-height:32px;padding:5px 10px;font-size:12px;border:1px solid #ffffff30;color:white;background:transparent}
 body.tf-slideshow #fullButton{background:#DA291C;border-color:#DA291C;color:white}
 body.tf-slideshow .toolbar #sideToggle,body.tf-slideshow .toolbar #readMode,body.tf-slideshow .toolbar #motionMode{display:none!important}
 body.tf-slideshow .toc{z-index:1300;inset:auto 12px 65px auto;max-height:72dvh}
 body.tf-slideshow #deck:focus{outline:none}
-@media(pointer:coarse){body.tf-slideshow .toolbar{opacity:1;pointer-events:auto}body.tf-slideshow .toolbar button{min-height:30px;padding:4px 7px;font-size:11px}}
+@media(pointer:coarse){body.tf-slideshow .toolbar button{min-height:34px;padding:5px 8px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){body.tf-slideshow .toolbar{transition:none}}
 }
 </style></head>
@@ -1457,17 +1457,18 @@ document.querySelectorAll('[data-workshop-memo]').forEach(b=>b.addEventListener(
 (()=>{
 const button=document.querySelector('#fullButton'), deck=document.querySelector('#deck'),bar=document.querySelector('.toolbar');
 if(!button||!deck||!bar)return;
-let active=false,native=false,timer=0;
+let active=false,native=false;
 deck.tabIndex=-1;
-const controls=()=>{if(!active)return;document.body.classList.add('tf-show-controls');clearTimeout(timer);timer=setTimeout(()=>{if(!bar.contains(document.activeElement)&&toc.hidden)document.body.classList.remove('tf-show-controls')},2400)};
-function apply(on){active=on;document.body.classList.toggle('tf-slideshow',on);button.textContent=on?'슬라이드쇼 종료':'슬라이드쇼 보기';button.setAttribute('aria-pressed',String(on));window.dispatchEvent(new Event('sck-slideshow-change'));if(on){setToc(false);document.querySelector('#side')?.classList.remove('mobileopen');deck.focus({preventScroll:true});controls()}else{clearTimeout(timer);document.body.classList.remove('tf-show-controls','is-full');button.focus({preventScroll:true})}}
+const controls=(on)=>{if(active)document.body.classList.toggle('tf-show-controls',!!on)};
+const pointerControls=e=>{if(!active)return;const opened=document.body.classList.contains('tf-show-controls');const bottom=window.innerHeight-e.clientY;const inside=bar.contains(e.target);if(!toc.hidden||inside){controls(true);return}if(e.pointerType==='touch'){if(e.type==='pointerdown')controls(bottom<=48);return}controls(bottom<=(opened?Math.max(78,bar.offsetHeight+28):25));};
+function apply(on){active=on;document.body.classList.toggle('tf-slideshow',on);button.textContent=on?'슬라이드쇼 종료':'슬라이드쇼 보기';button.setAttribute('aria-pressed',String(on));window.dispatchEvent(new Event('sck-slideshow-change'));if(on){setToc(false);document.querySelector('#side')?.classList.remove('mobileopen');deck.focus({preventScroll:true});controls(false)}else{document.body.classList.remove('tf-show-controls','is-full');button.focus({preventScroll:true})}}
 async function enter(){apply(true);try{if(!document.fullscreenElement&&document.documentElement.requestFullscreen){await document.documentElement.requestFullscreen();native=!!document.fullscreenElement}else native=!!document.fullscreenElement}catch(e){native=false}}
 async function exit(){if(document.fullscreenElement){try{await document.exitFullscreen()}catch(e){}}native=false;apply(false)}
 button.onclick=()=>{if(active)exit();else enter()};
 document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){native=true;if(!active)apply(true)}else if(native){native=false;if(active)apply(false)}});
-document.addEventListener('pointermove',controls,{passive:true});document.addEventListener('pointerdown',controls,{passive:true});
-document.addEventListener('keydown',e=>{if(!active||e.defaultPrevented||document.querySelector('dialog[open]')||!toc.hidden)return;if(e.key==='Escape'){e.preventDefault();exit();return}if(e.target.closest('input,textarea,select,[contenteditable=true]'))return;if(bar.contains(e.target)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();deck.focus({preventScroll:true});navigate(e.key==='ArrowRight'?1:-1)}controls()},true);
-for(const id of ['previous','next','motionReplay'])document.getElementById(id)?.addEventListener('click',()=>{if(active){deck.focus({preventScroll:true});controls()}});
+document.addEventListener('pointermove',pointerControls,{passive:true});document.addEventListener('pointerdown',pointerControls,{passive:true});document.documentElement.addEventListener('pointerleave',()=>{if(toc.hidden)controls(false)});
+document.addEventListener('keydown',e=>{if(!active||e.defaultPrevented||document.querySelector('dialog[open]')||!toc.hidden)return;if(e.key==='Escape'){e.preventDefault();exit();return}if(e.target.closest('input,textarea,select,[contenteditable=true]'))return;if(bar.contains(e.target)&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();deck.focus({preventScroll:true});navigate(e.key==='ArrowRight'?1:-1)}if(e.key==='Tab')return;controls(false)},true);
+for(const id of ['previous','next','motionReplay'])document.getElementById(id)?.addEventListener('click',()=>{if(active){deck.focus({preventScroll:true});controls(false)}});
 button.setAttribute('aria-pressed','false');button.title='현재 장표에서 전체화면 슬라이드쇼 시작';
 })();
 </script></body>
