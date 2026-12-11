@@ -851,6 +851,11 @@ body.tf-slideshow #deck:focus{outline:none}
 
   function navigate(direction) {
     const demo = slides[index].querySelector('[data-hub-demo]');
+    if (demo && direction > 0 && demo.dataset.hubCompleted === 'true') {
+      const dest=index+1;
+      if(dest<slides.length){show(dest,autoMotion?stepsFor[dest]:0);document.getElementById('deck').focus({preventScroll:true});}
+      return;
+    }
     if (demo) {
       const stages = Array.from(demo.querySelectorAll('[data-hub-jump]'));
       const current = stages.findIndex(button => button.getAttribute('aria-current') === 'step');
@@ -890,6 +895,10 @@ body.tf-slideshow #deck:focus{outline:none}
       return;
     }
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || !toc.hidden) return;
+    const completedDemo=slides[index].querySelector('[data-hub-demo][data-hub-completed="true"]');
+    if(completedDemo && event.key===" " && !event.shiftKey && !document.querySelector('dialog[open]') && (event.target.closest('[data-hub-auto],[data-hub-reset]')||!event.target.closest("button, a, input, select, textarea, [contenteditable]"))){
+      event.preventDefault();if(!event.repeat)navigate(1);return;
+    }
     if (event.target.closest("button, a, input, select, textarea, [contenteditable]")) return;
     const direction = { ArrowLeft: -1, ArrowRight: 1, " ": event.shiftKey ? -1 : 1 }[event.key];
     if (!direction) return;
@@ -1422,7 +1431,7 @@ let selected=null;function clear(){if(selected)selected.setAttribute('aria-press
   function later(fn,ms){let t=setTimeout(fn,ms);timers.push(t);return t;}
   function clear(){generation++;for(const t of timers)clearTimeout(t);timers=[];el.querySelectorAll('.hub-hidden,.hub-visible,.hub-working,.entering').forEach(x=>x.classList.remove('hub-hidden','hub-visible','hub-working','entering'));}
   function stop(){playing=false;clear();auto.textContent='▶ 자동 시연';auto.setAttribute('aria-pressed','false');}
-  function render(n,animate=true){clear();stage=Math.max(0,Math.min(panels.length-1,n));panels.forEach((p,i)=>p.hidden=i!==stage);jumps.forEach((b,i)=>{b.classList.toggle('is-done',i<stage);if(i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});el.querySelector('.hub-chat-topic').hidden=stage===0;status.textContent=String(stage+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0')+' · '+stageNames[id][stage];next.disabled=stage===panels.length-1;next.textContent=next.disabled?'시연 완료':'다음 단계 →';const panel=panels[stage],scroll=panel.querySelector('.hub-chat-scroll');if(scroll)scroll.scrollTop=0;
+  function render(n,animate=true){clear();el.dataset.hubCompleted='false';stage=Math.max(0,Math.min(panels.length-1,n));panels.forEach((p,i)=>p.hidden=i!==stage);jumps.forEach((b,i)=>{b.classList.toggle('is-done',i<stage);if(i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});el.querySelector('.hub-chat-topic').hidden=stage===0;status.textContent=String(stage+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0')+' · '+stageNames[id][stage];next.disabled=stage===panels.length-1;next.textContent=next.disabled?'시연 완료':'다음 단계 →';const panel=panels[stage],scroll=panel.querySelector('.hub-chat-scroll');if(scroll)scroll.scrollTop=0;
     if(!animate||reduce.matches)return 0;panel.classList.add('entering');
     if(stage===1){const span=panel.querySelector('[data-hub-typing]');span.textContent='';let full=d.prompt,ii=0,g=generation;function type(){if(g!==generation)return;ii=Math.min(full.length,ii+3);span.textContent=full.slice(0,ii);if(ii<full.length)later(type,30);}type();return Math.ceil(full.length/3)*30+700;}
     if(stage===2||stage===4){const blocks=[...panel.querySelectorAll('.hub-record-block')],working=panel.querySelector('.hub-generating');if(working)working.classList.add('hub-working');blocks.forEach(b=>b.classList.add('hub-hidden'));let g=generation;blocks.forEach((b,i)=>later(()=>{if(g!==generation)return;b.classList.remove('hub-hidden');b.classList.add('hub-visible');if(working)working.classList.remove('hub-working');if(scroll){const delta=b.getBoundingClientRect().bottom-scroll.getBoundingClientRect().bottom+10;if(delta>0)scroll.scrollTo({top:scroll.scrollTop+delta,behavior:'smooth'});}},350+i*460));return 550+blocks.length*460;}
@@ -1430,8 +1439,8 @@ let selected=null;function clear(){if(selected)selected.setAttribute('aria-press
   }
   function completeTyping(){const span=el.querySelector('[data-hub-typing]');span.textContent=d.prompt;}
   function goto(n){stop();completeTyping();render(n);}
-  function play(){if(playing){stop();completeTyping();return;}stop();completeTyping();playing=true;auto.textContent='Ⅱ 일시정지';auto.setAttribute('aria-pressed','true');function advance(n){if(!playing)return;const delay=render(n);if(n===panels.length-1){later(()=>{playing=false;auto.textContent='▶ 다시 자동 시연';auto.setAttribute('aria-pressed','false');},Math.max(1800,delay+900));return;}later(()=>advance(n+1),Math.max(n===0?1500:n===2||n===4?3500:1900,delay+1150));}advance(0);}
-  jumps.forEach(b=>b.onclick=()=>goto(+b.dataset.hubJump));next.onclick=()=>goto(stage+1);auto.onclick=play;reset.onclick=()=>goto(0);
+  function play(){if(playing){stop();completeTyping();return;}stop();completeTyping();playing=true;auto.textContent='Ⅱ 일시정지';auto.setAttribute('aria-pressed','true');function advance(n){if(!playing)return;const delay=render(n);if(n===panels.length-1){later(()=>{playing=false;el.dataset.hubCompleted='true';auto.textContent='▶ 다시 자동 시연';auto.setAttribute('aria-pressed','false');status.textContent='시연 완료 · Space / → 다음 장표';if(el.contains(document.activeElement)&&!el.querySelector('dialog[open]')&&!document.activeElement.closest('input,textarea,select,[contenteditable=true]')){const deck=document.getElementById('deck');deck.tabIndex=-1;deck.focus({preventScroll:true});}},Math.max(1800,delay+900));return;}later(()=>advance(n+1),Math.max(n===0?1500:n===2||n===4?3500:1900,delay+1150));}advance(0);}
+  jumps.forEach(b=>b.onclick=()=>goto(+b.dataset.hubJump));next.onclick=()=>goto(stage+1);auto.onclick=()=>{play();const deck=document.getElementById('deck');deck.tabIndex=-1;deck.focus({preventScroll:true});};reset.onclick=()=>goto(0);
   el.addEventListener('click',e=>{const b=e.target.closest('[data-hub-attachment]');if(b){const info=d.files[+b.dataset.hubAttachment],dialog=el.querySelector('dialog');dialog.querySelector('.hub-input-name').textContent=info[0];dialog.querySelector('pre').textContent=info[1];dialog.showModal();}if(e.target.closest('[data-hub-close]'))el.querySelector('dialog').close();if(e.target.closest('[data-hub-download]'))download(d);});
   const slide=el.closest('.slide');new MutationObserver(()=>{if(slide.hidden){stop();render(0,false);completeTyping();const dialog=el.querySelector('dialog');if(dialog.open)dialog.close();}}).observe(slide,{attributes:true,attributeFilter:['hidden']});
   machines.set(slide,{reset:()=>goto(0),stop:()=>{stop();completeTyping();}});render(0,false);
