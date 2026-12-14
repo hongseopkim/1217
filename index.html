@@ -744,6 +744,24 @@ body.tf-slideshow #deck:focus{outline:none}
 @media(max-width:850px){#s19 .edu-video-link svg{width:15px;height:15px}#s19 .edu-video-link:after{font-size:10px}}
 @media print{#s19 .edu-video-link:after{content:"교육 영상 링크"}}
 </style>
+<style id="hub-demo-idle-style">
+#s15 .hub-window,#s17 .hub-window{position:relative}
+#s15 .hub-idle,#s17 .hub-idle{position:absolute;z-index:15;inset:0;display:grid;place-items:center;padding:2cqw;background:linear-gradient(135deg,#fff 0%,#faf7f7 100%);text-align:center}
+#s15 .hub-idle[hidden],#s17 .hub-idle[hidden]{display:none}
+#s15 .hub-idle-card,#s17 .hub-idle-card{width:min(72%,620px);padding:2.1cqw 2.4cqw;border:1px solid #e7dddd;border-top:.32cqw solid var(--red);background:#fff;box-shadow:0 14px 42px #342b2b10;border-radius:5px}
+#s15 .hub-idle-play,#s17 .hub-idle-play{display:grid;place-items:center;width:4.4cqw;height:4.4cqw;margin:0 auto 1cqw;border-radius:50%;background:#c91630;color:#fff;font-size:1.65cqw;box-shadow:0 0 0 .65cqw #c9163010}
+#s15 .hub-idle-card b,#s17 .hub-idle-card b{display:block;font-family:var(--font-bold);font-size:1.55cqw;color:#292625}
+#s15 .hub-idle-card p,#s17 .hub-idle-card p{margin-top:.65cqw;font-family:var(--font-light);font-size:1.05cqw;line-height:1.55;color:#716a6d}
+#s15 .hub-idle-card strong,#s17 .hub-idle-card strong{color:var(--red);font-family:var(--font-medium)}
+#s15 .hub-steps[hidden],#s17 .hub-steps[hidden]{display:none}
+#s15 .hub-controls button:disabled,#s17 .hub-controls button:disabled{opacity:.38;cursor:not-allowed}
+@media(max-width:850px){
+ #s15 .hub-idle-card,#s17 .hub-idle-card{width:92%;padding:18px}
+ #s15 .hub-idle-play,#s17 .hub-idle-play{width:42px;height:42px;font-size:15px}
+ #s15 .hub-idle-card b,#s17 .hub-idle-card b{font-size:15px}
+ #s15 .hub-idle-card p,#s17 .hub-idle-card p{font-size:11px}
+}
+</style>
 </head>
 <body class="tf-code-locked"><div id="tfAccessGate" role="dialog" aria-modal="true" aria-labelledby="tfGateTitle"><form class="tf-gate-panel" id="tfGateForm"><small>SCK AI CHATBOT TF</small><h1 id="tfGateTitle">2026 사례관리 AI 챗봇<br>TF 최종평가회</h1><p>2026.12.17. · 내부 발표자료<br>안내받은 접속코드를 입력해 주세요.</p><label for="tfGateCode">접속코드</label><input id="tfGateCode" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" autofocus><button type="submit">발표자료 열기</button><div id="tfGateError" role="alert"></div><section id="tfCoffeeOrder" aria-label="음료 사전 주문"><a class="tf-coffee-qr" href="https://hongseopkim.github.io/Coffee/cafe/" target="_blank" rel="noopener noreferrer" aria-label="음료 주문 페이지 열기"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" role="img" aria-label="음료 주문 QR 코드" shape-rendering="crispEdges"><rect width="37" height="37" fill="#fff"/><path d="M4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM12 4h1v1h-1zM17 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM29 4h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM32 4h1v1h-1zM4 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM20 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM14 6h1v1h-1zM17 6h1v1h-1zM18 6h1v1h-1zM23 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM29 6h1v1h-1zM30 6h1v1h-1zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM19 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h1v1h-1zM29 7h1v1h-1zM30 7h1v1h-1zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM20 8h1v1h-1zM23 8h1v1h-1zM26 8h1v1h-1zM28 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM13 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM28 10h1v1h-1zM29 10h1v1h-1zM30 10h1v1h-1zM31 10h1v1h-1zM32 10h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM11 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM18 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM26 12h1v1h-1zM29 12h1v1h-1zM31 12h1v1h-1zM32 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM11 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM5 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM28 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM25 15h1v1h-1zM27 15h1v1h-1zM32 15h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM4 17h1v1h-1zM6 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM30 17h1v1h-1zM31 17h1v1h-1zM32 17h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM32 18h1v1h-1zM7 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM4 20h1v1h-1zM7 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM31 20h1v1h-1zM5 21h1v1h-1zM6 21h1v1h-1zM7 21h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM19 21h1v1h-1zM21 21h1v1h-1zM24 21h1v1h-1zM27 21h1v1h-1zM29 21h1v1h-1zM30 21h1v1h-1zM31 21h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM27 22h1v1h-1zM30 22h1v1h-1zM6 23h1v1h-1zM7 23h1v1h-1zM11 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM21 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM30 23h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM7 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM26 24h1v1h-1zM27 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM16 25h1v1h-1zM17 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM24 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM30 25h1v1h-1zM31 25h1v1h-1zM32 25h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM29 26h1v1h-1zM31 26h1v1h-1zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM24 27h1v1h-1zM28 27h1v1h-1zM29 27h1v1h-1zM4 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM8 28h1v1h-1zM10 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM19 28h1v1h-1zM21 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM26 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM4 29h1v1h-1zM6 29h1v1h-1zM7 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM14 29h1v1h-1zM17 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM29 29h1v1h-1zM32 29h1v1h-1zM4 30h1v1h-1zM6 30h1v1h-1zM7 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM21 30h1v1h-1zM22 30h1v1h-1zM23 30h1v1h-1zM24 30h1v1h-1zM25 30h1v1h-1zM27 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM4 31h1v1h-1zM10 31h1v1h-1zM14 31h1v1h-1zM15 31h1v1h-1zM20 31h1v1h-1zM24 31h1v1h-1zM25 31h1v1h-1zM28 31h1v1h-1zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h1v1h-1zM5 32h1v1h-1zM6 32h1v1h-1zM7 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM10 32h1v1h-1zM12 32h1v1h-1zM16 32h1v1h-1zM17 32h1v1h-1zM18 32h1v1h-1zM19 32h1v1h-1zM23 32h1v1h-1zM24 32h1v1h-1zM27 32h1v1h-1zM28 32h1v1h-1zM31 32h1v1h-1z" fill="#111"/></svg></a><div class="tf-coffee-info"><strong>☕ 음료 사전 주문</strong><span>12월 17일에 드실 음료를 골라주세요.</span><a class="tf-coffee-link" href="https://hongseopkim.github.io/Coffee/cafe/" target="_blank" rel="noopener noreferrer">음료 주문하기 ↗</a><span class="tf-coffee-hint">QR 스캔 또는 버튼 선택 → 이름 검색 → 음료 선택</span></div></section></form></div>
 <script>
@@ -1025,20 +1043,6 @@ body.tf-slideshow #deck:focus{outline:none}
   }
 
   function navigate(direction) {
-    const demo = slides[index].querySelector('[data-hub-demo]');
-    if (demo && direction > 0 && demo.dataset.hubCompleted === 'true') {
-      const dest=index+1;
-      if(dest<slides.length){show(dest,autoMotion?stepsFor[dest]:0);document.getElementById('deck').focus({preventScroll:true});}
-      return;
-    }
-    if (demo) {
-      const stages = Array.from(demo.querySelectorAll('[data-hub-jump]'));
-      const current = stages.findIndex(button => button.getAttribute('aria-current') === 'step');
-      if (current >= 0 && stages[current + direction]) {
-        stages[current + direction].click();
-        return;
-      }
-    }
     if(autoMotion){
       const dest=index+direction;
       if(dest>=0&&dest<slides.length){const was=slides[index].contains(document.activeElement);show(dest,stepsFor[dest]);if(was||document.activeElement?.disabled)focusHeading(slides[dest]);}return;
@@ -1070,8 +1074,8 @@ body.tf-slideshow #deck:focus{outline:none}
       return;
     }
     if (event.defaultPrevented || event.ctrlKey || event.altKey || event.metaKey || !toc.hidden) return;
-    const completedDemo=slides[index].querySelector('[data-hub-demo][data-hub-completed="true"]');
-    if(completedDemo && event.key===" " && !event.shiftKey && !document.querySelector('dialog[open]') && (event.target.closest('[data-hub-auto],[data-hub-reset]')||!event.target.closest("button, a, input, select, textarea, [contenteditable]"))){
+    const activeDemo=slides[index].querySelector('[data-hub-demo]');
+    if(activeDemo && event.key===" " && !event.shiftKey && !document.querySelector('dialog[open]') && !event.target.closest('input,textarea,select,[contenteditable=true]')){
       event.preventDefault();if(!event.repeat)navigate(1);return;
     }
     if (event.target.closest("button, a, input, select, textarea, [contenteditable]")) return;
@@ -1605,23 +1609,38 @@ let selected=null;function clear(){if(selected)selected.setAttribute('aria-press
  function download(d){const raw=atob(d.outputData),bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([bytes],{type:d.mime}));const a=document.createElement('a');a.href=url;a.download=d.filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
  for(const el of document.querySelectorAll('[data-hub-demo]')){
   const id=el.dataset.hubDemo,d=hubData[id],panels=[...el.querySelectorAll('[data-hub-stage]')],jumps=[...el.querySelectorAll('[data-hub-jump]')],next=el.querySelector('[data-hub-next]'),auto=el.querySelector('[data-hub-auto]'),reset=el.querySelector('[data-hub-reset]'),status=el.querySelector('.hub-stage-status');
-  let stage=0,playing=false,timers=[],generation=0;
+  const windowEl=el.querySelector('.hub-window'),stepsEl=el.querySelector('.hub-steps');
+  const idle=document.createElement('div');idle.className='hub-idle';idle.innerHTML='<div class="hub-idle-card"><span class="hub-idle-play" aria-hidden="true">▶</span><b>실제 시연 화면은 대기 중입니다.</b><p>아래 <strong>자동 시연</strong> 버튼을 누르면 챗봇 접속부터 결과 출력까지 순서대로 재생됩니다.</p></div>';windowEl.append(idle);
+  let stage=0,playing=false,started=false,timers=[],generation=0;
   function later(fn,ms){let t=setTimeout(fn,ms);timers.push(t);return t;}
   function clear(){generation++;for(const t of timers)clearTimeout(t);timers=[];el.querySelectorAll('.hub-hidden,.hub-visible,.hub-working,.entering').forEach(x=>x.classList.remove('hub-hidden','hub-visible','hub-working','entering'));}
   function stop(){playing=false;clear();auto.textContent='▶ 자동 시연';auto.setAttribute('aria-pressed','false');}
-  function render(n,animate=true){clear();el.dataset.hubCompleted='false';stage=Math.max(0,Math.min(panels.length-1,n));panels.forEach((p,i)=>p.hidden=i!==stage);jumps.forEach((b,i)=>{b.classList.toggle('is-done',i<stage);if(i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});el.querySelector('.hub-chat-topic').hidden=stage===0;status.textContent=String(stage+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0')+' · '+stageNames[id][stage];next.disabled=stage===panels.length-1;next.textContent=next.disabled?'시연 완료':'다음 단계 →';const panel=panels[stage],scroll=panel.querySelector('.hub-chat-scroll');if(scroll)scroll.scrollTop=0;
-    if(!animate||reduce.matches)return 0;panel.classList.add('entering');
-    if(stage===1){const span=panel.querySelector('[data-hub-typing]');span.textContent='';let full=d.prompt,ii=0,g=generation;function type(){if(g!==generation)return;ii=Math.min(full.length,ii+3);span.textContent=full.slice(0,ii);if(ii<full.length)later(type,30);}type();return Math.ceil(full.length/3)*30+700;}
-    if(stage===2||stage===4){const blocks=[...panel.querySelectorAll('.hub-record-block')],working=panel.querySelector('.hub-generating');if(working)working.classList.add('hub-working');blocks.forEach(b=>b.classList.add('hub-hidden'));let g=generation;blocks.forEach((b,i)=>later(()=>{if(g!==generation)return;b.classList.remove('hub-hidden');b.classList.add('hub-visible');if(working)working.classList.remove('hub-working');if(scroll){const delta=b.getBoundingClientRect().bottom-scroll.getBoundingClientRect().bottom+10;if(delta>0)scroll.scrollTo({top:scroll.scrollTop+delta,behavior:'smooth'});}},350+i*460));return 550+blocks.length*460;}
-    return 600;
+  function render(n,animate=true){
+   clear();el.dataset.hubCompleted='false';
+   stage=Math.max(0,Math.min(panels.length-1,n));
+   idle.hidden=started;stepsEl.hidden=!started;
+   panels.forEach((p,i)=>p.hidden=!started||i!==stage);
+   jumps.forEach((b,i)=>{b.classList.toggle('is-done',i<stage);if(started&&i===stage)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current');});
+   status.textContent=started?String(stage+1).padStart(2,'0')+' / '+String(panels.length).padStart(2,'0')+' · '+stageNames[id][stage]:'자동 시연 대기 · 아래 버튼을 눌러 시작';
+   next.disabled=!started||stage===panels.length-1;
+   next.textContent=stage===panels.length-1?'시연 완료':'다음 단계 →';
+   reset.disabled=!started;
+   if(!started)return 0;
+   el.querySelector('.hub-chat-topic').hidden=stage===0;
+   const panel=panels[stage],scroll=panel.querySelector('.hub-chat-scroll');if(scroll)scroll.scrollTop=0;
+   if(!animate||reduce.matches)return 0;
+   panel.classList.add('entering');
+   if(stage===1){const span=panel.querySelector('[data-hub-typing]');span.textContent='';let full=d.prompt,ii=0,g=generation;function type(){if(g!==generation)return;ii=Math.min(full.length,ii+3);span.textContent=full.slice(0,ii);if(ii<full.length)later(type,30);}type();return Math.ceil(full.length/3)*30+700;}
+   if(stage===2||stage===4){const blocks=[...panel.querySelectorAll('.hub-record-block')],working=panel.querySelector('.hub-generating');if(working)working.classList.add('hub-working');blocks.forEach(b=>b.classList.add('hub-hidden'));let g=generation;blocks.forEach((b,i)=>later(()=>{if(g!==generation)return;b.classList.remove('hub-hidden');b.classList.add('hub-visible');if(working)working.classList.remove('hub-working');if(scroll){const delta=b.getBoundingClientRect().bottom-scroll.getBoundingClientRect().bottom+10;if(delta>0)scroll.scrollTo({top:scroll.scrollTop+delta,behavior:'smooth'});}},350+i*460));return 550+blocks.length*460;}
+   return 600;
   }
   function completeTyping(){const span=el.querySelector('[data-hub-typing]');span.textContent=d.prompt;}
-  function goto(n){stop();completeTyping();render(n);}
-  function play(){if(playing){stop();completeTyping();return;}stop();completeTyping();playing=true;auto.textContent='Ⅱ 일시정지';auto.setAttribute('aria-pressed','true');function advance(n){if(!playing)return;const delay=render(n);if(n===panels.length-1){later(()=>{playing=false;el.dataset.hubCompleted='true';auto.textContent='▶ 다시 자동 시연';auto.setAttribute('aria-pressed','false');status.textContent='시연 완료 · Space / → 다음 장표';if(el.contains(document.activeElement)&&!el.querySelector('dialog[open]')&&!document.activeElement.closest('input,textarea,select,[contenteditable=true]')){const deck=document.getElementById('deck');deck.tabIndex=-1;deck.focus({preventScroll:true});}},Math.max(1800,delay+900));return;}later(()=>advance(n+1),Math.max(n===0?1500:n===2||n===4?3500:1900,delay+1150));}advance(0);}
-  jumps.forEach(b=>b.onclick=()=>goto(+b.dataset.hubJump));next.onclick=()=>goto(stage+1);auto.onclick=()=>{play();const deck=document.getElementById('deck');deck.tabIndex=-1;deck.focus({preventScroll:true});};reset.onclick=()=>goto(0);
+  function goto(n){if(!started)return;stop();completeTyping();render(n);}
+  function play(){if(playing){stop();completeTyping();return;}started=true;stop();completeTyping();playing=true;auto.textContent='Ⅱ 일시정지';auto.setAttribute('aria-pressed','true');function advance(n){if(!playing)return;const delay=render(n);if(n===panels.length-1){later(()=>{playing=false;el.dataset.hubCompleted='true';auto.textContent='▶ 다시 자동 시연';auto.setAttribute('aria-pressed','false');status.textContent='시연 완료 · Space / → 다음 장표';if(el.contains(document.activeElement)&&!el.querySelector('dialog[open]')&&!document.activeElement.closest('input,textarea,select,[contenteditable=true]')){const deck=document.getElementById('deck');deck.tabIndex=-1;deck.focus({preventScroll:true});}},Math.max(1800,delay+900));return;}later(()=>advance(n+1),Math.max(n===0?1500:n===2||n===4?3500:1900,delay+1150));}advance(0);}
+  jumps.forEach(b=>b.onclick=()=>{if(started)goto(+b.dataset.hubJump);});next.onclick=()=>{if(started)goto(stage+1);};auto.onclick=()=>{play();const deck=document.getElementById('deck');deck.tabIndex=-1;deck.focus({preventScroll:true});};reset.onclick=()=>{stop();started=false;completeTyping();render(0,false);};
   el.addEventListener('click',e=>{const b=e.target.closest('[data-hub-attachment]');if(b){const info=d.files[+b.dataset.hubAttachment],dialog=el.querySelector('dialog');dialog.querySelector('.hub-input-name').textContent=info[0];dialog.querySelector('pre').textContent=info[1];dialog.showModal();}if(e.target.closest('[data-hub-close]'))el.querySelector('dialog').close();if(e.target.closest('[data-hub-download]'))download(d);});
-  const slide=el.closest('.slide');new MutationObserver(()=>{if(slide.hidden){stop();render(0,false);completeTyping();const dialog=el.querySelector('dialog');if(dialog.open)dialog.close();}}).observe(slide,{attributes:true,attributeFilter:['hidden']});
-  machines.set(slide,{reset:()=>goto(0),stop:()=>{stop();completeTyping();}});render(0,false);
+  const slide=el.closest('.slide');new MutationObserver(()=>{if(slide.hidden){stop();started=false;render(0,false);completeTyping();const dialog=el.querySelector('dialog');if(dialog.open)dialog.close();}}).observe(slide,{attributes:true,attributeFilter:['hidden']});
+  machines.set(slide,{reset:()=>{stop();started=false;completeTyping();render(0,false);},stop:()=>{stop();completeTyping();}});render(0,false);
  }
  const oldReplay=window.replayDemo;window.replayDemo=function(slide){if(machines.has(slide))machines.get(slide).reset();else if(oldReplay)oldReplay(slide);};
  document.addEventListener('visibilitychange',()=>{if(document.hidden)machines.forEach(m=>m.stop());});reduce.addEventListener('change',()=>machines.forEach(m=>m.stop()));window.addEventListener('beforeprint',()=>machines.forEach(m=>m.stop()));
